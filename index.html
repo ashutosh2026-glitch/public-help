@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BharatTools Pro — Advanced India Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1424;
+  --bg3: #141929;
+  --card: #161c2e;
+  --border: #1e2a42;
+  --border2: #263349;
+  --accent: #f97316;
+  --accent2: #fb923c;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --yellow: #eab308;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #475569;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --r: 16px;
+}
+
+html.light-mode {
+  --bg: #f8f9fa;
+  --bg2: #ffffff;
+  --bg3: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --text: #1e293b;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 10% 20%, rgba(249,115,22,0.05) 0%, transparent 50%),
+              radial-gradient(ellipse at 90% 80%, rgba(59,130,246,0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-strip {
+  height: 4px;
+  background: linear-gradient(90deg, #f97316, #fb923c, #fbbf24, #22c55e, #3b82f6, #a855f7);
+  animation: slideRight 3s linear infinite;
+}
+
+@keyframes slideRight {
+  0% { background-position: 0; }
+  100% { background-position: 100%; }
+}
+
+header {
+  background: rgba(15,20,36,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  transition: all 0.3s;
+}
+
+html.light-mode header {
+  background: rgba(255,255,255,0.95);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent), #dc2626);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(249,115,22,0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.logo-name {
+  font-family: 'Baloo 2', cursive;
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tool-count {
+  font-size: 11px;
+  background: rgba(249,115,22,0.1);
+  border: 1px solid rgba(249,115,22,0.25);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.theme-toggle, .search-toggle, .fav-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition: all 0.2s;
+  font-size: 16px;
+}
+
+.theme-toggle:hover, .search-toggle:hover, .fav-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+.nav-wrap {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 69px;
+  z-index: 190;
+}
+
+.nav-wrap::-webkit-scrollbar { display: none; }
+
+.nav-tabs {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-family: 'Baloo 2', cursive;
+}
+
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.search-box {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index: 300;
+  align-items: flex-start;
+  padding-top: 100px;
+}
+
+.search-box.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-input-wrap {
+  width: 90%;
+  max-width: 600px;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-input-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.search-results {
+  width: 90%;
+  max-width: 600px;
+  background: var(--card);
+  border-radius: 16px;
+  margin-top: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-result-item:hover {
+  background: var(--bg3);
+  padding-left: 20px;
+}
+
+.hero {
+  padding: 48px 20px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(28px, 5vw, 50px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero h1 .g1 { color: var(--accent); }
+.hero h1 .g2 { color: var(--blue); }
+
+.hero p {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 600px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+
+.tool-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tool-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border2);
+  background: var(--card);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tool-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.section-header {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-desc {
+  font-size: 13px;
+  color: var(--text3);
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.tool-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: all 0.3s;
+  animation: fadeUp 0.4s ease both;
+  position: relative;
+}
+
+.tool-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(249,115,22,0.1), rgba(59,130,246,0.1));
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tool-card:hover {
+  border-color: var(--border2);
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.tool-card-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tool-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.tool-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tool-subtitle {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.tool-fav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.tool-fav-btn:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.tool-fav-btn.favorited {
+  background: rgba(236,72,153,0.1);
+  color: var(--pink);
+  border-color: var(--pink);
+}
+
+.tool-body {
+  padding: 18px 20px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.inp {
+  width: 100%;
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.inp:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+}
+
+.inp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+select.inp { cursor: pointer; }
+textarea.inp { resize: vertical; font-family: 'Nunito', sans-serif; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.btn-orange { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; }
+.btn-blue { background: linear-gradient(135deg, var(--blue), #2563eb); color: white; }
+.btn-green { background: linear-gradient(135deg, var(--green), #16a34a); color: white; }
+.btn-purple { background: linear-gradient(135deg, var(--purple), #7c3aed); color: white; }
+
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-sm { width: auto; padding: 8px 16px; font-size: 12px; }
+
+.result {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  display: none;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result.show { display: block; }
+
+.result-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-row:last-child { border-bottom: none; }
+
+.result-key {
+  color: var(--text3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.result-val {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: right;
+}
+
+.result-big {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+  font-family: 'Baloo 2', cursive;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.result-sub {
+  font-size: 12px;
+  color: var(--text2);
+  text-align: center;
+}
+
+.highlight { color: var(--accent); font-weight: 800; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.badge-green { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+.badge-orange { background: rgba(249,115,22,0.1); color: var(--accent); border: 1px solid rgba(249,115,22,0.2); }
+.badge-blue { background: rgba(59,130,246,0.1); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+.badge-red { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+
+#invoicePreview {
+  background: white;
+  color: #1a1a2e;
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 14px;
+  display: none;
+  font-size: 13px;
+}
+
+#invoicePreview.show { display: block; }
+
+.bmi-meter {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #3b82f6 0%, #22c55e 25%, #eab308 50%, #f97316 75%, #ef4444 100%);
+  margin: 12px 0;
+  position: relative;
+}
+
+.bmi-needle {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 22px;
+  background: white;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: left 0.5s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.name-card {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 12px;
+  display: none;
+}
+
+.name-card.show { display: block; }
+
+.fancy-name {
+  font-family: 'Baloo 2', cursive;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fbbf24, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.name-styles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.name-style-item {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.name-style-item:hover {
+  background: rgba(255,255,255,0.1);
+  transform: scale(1.02);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+  color: var(--text3);
+  position: relative;
+  z-index: 1;
+}
+
+.favorites-view {
+  display: none;
+}
+
+.favorites-view.show {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .tool-grid { grid-template-columns: 1fr; }
+  .inp-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 26px; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .header-controls { gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="top-strip"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-section">
+      <div class="logo-icon">🇮🇳</div>
+      <div>
+        <div class="logo-name">BharatTools Pro</div>
+        <div class="logo-sub">ADVANCED INDIA TOOLKIT</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="tool-count">⚡ 20+ Tools</div>
+      <button class="search-toggle" onclick="toggleSearch()" title="Search tools">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="fav-toggle" onclick="showFavorites()" title="Show favorites">
+        <i class="fas fa-heart"></i>
+      </button>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="search-box" id="searchBox">
+  <div class="search-input-wrap">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search tools... (e.g., EMI, BMI, Invoice)" onkeyup="handleSearch(event)">
+    <button style="background: none; border: none; color: var(--text2); cursor: pointer; font-size: 16px;" onclick="closeSearch()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchTab('india')">🇮🇳 India Utility</div>
+    <div class="nav-tab" onclick="switchTab('finance')">💰 Finance</div>
+    <div class="nav-tab" onclick="switchTab('health')">🏥 Health</div>
+    <div class="nav-tab" onclick="switchTab('creative')">🎨 Creative</div>
+    <div class="nav-tab" onclick="switchTab('advanced')">⚙️ Advanced</div>
+  </div>
+</div>
+
+<div class="hero">
+  <h1><span class="g1">भारत</span>Tools Pro — <span class="g2">Advanced & Free</span></h1>
+  <p>20+ powerful tools with advanced features • No login • No ads • No API needed • 100% free</p>
+  <div class="tool-pills">
+    <span class="tool-pill">📍 PIN/IFSC</span>
+    <span class="tool-pill">💰 EMI/GST</span>
+    <span class="tool-pill">🏥 BMI/Health</span>
+    <span class="tool-pill">🧾 Invoice Gen</span>
+    <span class="tool-pill">✨ Fancy Name</span>
+    <span class="tool-pill">🔐 Password</span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- INDIA UTILITY SECTION -->
+<div class="section active" id="sec-india">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🇮🇳 India Utility Tools</div>
+      <div class="section-desc">IFSC, PIN Code, GST, Mobile Operator, Age Calculator, Unit Converter</div>
+    </div>
+  </div>
+  <div class="tool-grid">
+
+    <!-- TOOL: IFSC -->
+    <div class="tool-card" style="animation-delay: 0ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(59,130,246,0.15)">🏦</div>
+          <div>
+            <div class="tool-title">IFSC Code Finder</div>
+            <div class="tool-subtitle">BANK BRANCH DETAILS</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'ifsc')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>IFSC CODE</label>
+          <input class="inp" id="ifscInput" placeholder="e.g. SBIN0001234" maxlength="11" oninput="this.value=this.value.toUpperCase()">
+        </div>
+        <button class="btn btn-blue" onclick="findIFSC()">🔍 Bank Details Dekho</button>
+        <div class="result" id="ifscResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: PIN CODE -->
+    <div class="tool-card" style="animation-delay: 60ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(249,115,22,0.15)">📍</div>
+          <div>
+            <div class="tool-title">PIN Code Explorer</div>
+            <div class="tool-subtitle">POST OFFICE DETAILS</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'pin')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>6-DIGIT PIN CODE</label>
+          <input class="inp" id="pinInput" placeholder="e.g. 767001" maxlength="6" type="number">
+        </div>
+        <button class="btn btn-orange" onclick="findPIN()">📍 Location Dekho</button>
+        <div class="result" id="pinResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: GST VALIDATOR -->
+    <div class="tool-card" style="animation-delay: 120ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(234,179,8,0.15)">🧾</div>
+          <div>
+            <div class="tool-title">GST Number Validator</div>
+            <div class="tool-subtitle">GSTIN VERIFY + INFO</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'gst')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>GSTIN NUMBER</label>
+          <input class="inp" id="gstInput" placeholder="e.g. 21AABCU9603R1ZX" maxlength="15" oninput="this.value=this.value.toUpperCase()">
+        </div>
+        <button class="btn btn-orange" onclick="validateGST()" style="background: linear-gradient(135deg, var(--yellow), #ca8a04)">✅ Validate GSTIN</button>
+        <div class="result" id="gstResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: MOBILE OPERATOR -->
+    <div class="tool-card" style="animation-delay: 180ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(34,197,94,0.15)">📱</div>
+          <div>
+            <div class="tool-title">Mobile Number Info</div>
+            <div class="tool-subtitle">OPERATOR + STATE DETECTOR</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'mobile')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>10-DIGIT MOBILE NUMBER</label>
+          <input class="inp" id="mobileInput" placeholder="e.g. 9876543210" maxlength="10" type="number">
+        </div>
+        <button class="btn btn-green" onclick="findMobileInfo()">📡 Operator Info Dekho</button>
+        <div class="result" id="mobileResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: AGE CALCULATOR -->
+    <div class="tool-card" style="animation-delay: 240ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(168,85,247,0.15)">🎂</div>
+          <div>
+            <div class="tool-title">Age Calculator</div>
+            <div class="tool-subtitle">EXACT AGE + NEXT BIRTHDAY</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'age')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>DATE OF BIRTH</label>
+          <input class="inp" id="dobInput" type="date">
+        </div>
+        <button class="btn btn-purple" onclick="calcAge()">🎂 Exact Age Nikalo</button>
+        <div class="result" id="ageResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: UNIT CONVERTER -->
+    <div class="tool-card" style="animation-delay: 300ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(236,72,153,0.15)">🔄</div>
+          <div>
+            <div class="tool-title">Unit Converter</div>
+            <div class="tool-subtitle">LENGTH · WEIGHT · TEMP</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'unit')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>CATEGORY</label>
+          <select class="inp" id="unitCat" onchange="updateUnitOptions()">
+            <option value="length">📏 Length (km, mile, feet)</option>
+            <option value="weight">⚖️ Weight (kg, lb, quintal)</option>
+            <option value="temp">🌡️ Temperature (C, F, K)</option>
+            <option value="area">🌾 Area (acre, bigha, sqft)</option>
+          </select>
+        </div>
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>VALUE</label>
+            <input class="inp" id="unitVal" type="number" placeholder="0">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>FROM</label>
+            <select class="inp" id="unitFrom"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>TO</label>
+          <select class="inp" id="unitTo"></select>
+        </div>
+        <button class="btn btn-orange" onclick="convertUnit()" style="margin-top: 10px">🔄 Convert Karo</button>
+        <div class="result" id="unitResult"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FINANCE SECTION -->
+<div class="section" id="sec-finance">
+  <div class="section-header">
+    <div>
+      <div class="section-title">💰 Finance & Calculator Tools</div>
+      <div class="section-desc">EMI, GST Calculator, SIP Returns, Salary Breakdown, Compound Interest</div>
+    </div>
+  </div>
+  <div class="tool-grid">
+
+    <!-- TOOL: EMI -->
+    <div class="tool-card" style="animation-delay: 0ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(249,115,22,0.15)">💳</div>
+          <div>
+            <div class="tool-title">EMI Calculator</div>
+            <div class="tool-subtitle">HOME · CAR · PERSONAL LOAN</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'emi')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>LOAN AMOUNT (₹)</label>
+          <input class="inp" id="loanAmt" type="number" placeholder="500000">
+        </div>
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>INTEREST (% p.a.)</label>
+            <input class="inp" id="loanRate" type="number" placeholder="8.5" step="0.1">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>TENURE (MONTHS)</label>
+            <input class="inp" id="loanTenure" type="number" placeholder="60">
+          </div>
+        </div>
+        <button class="btn btn-orange" onclick="calcEMI()">💰 EMI Calculate Karo</button>
+        <div class="result" id="emiResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: GST CALCULATOR -->
+    <div class="tool-card" style="animation-delay: 60ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(234,179,8,0.15)">📊</div>
+          <div>
+            <div class="tool-title">GST Calculator</div>
+            <div class="tool-subtitle">ADD / REMOVE GST</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'gst-calc')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>AMOUNT (₹)</label>
+          <input class="inp" id="gstAmt" type="number" placeholder="1000">
+        </div>
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>GST SLAB</label>
+            <select class="inp" id="gstSlab">
+              <option value="5">5% (Essential)</option>
+              <option value="12">12% (Standard)</option>
+              <option value="18" selected>18% (Standard+)</option>
+              <option value="28">28% (Luxury)</option>
+            </select>
+          </div>
+          <div class="field" style="margin: 0">
+            <label>TYPE</label>
+            <select class="inp" id="gstType">
+              <option value="add">➕ Add GST</option>
+              <option value="remove">➖ Remove GST</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-orange" onclick="calcGST()" style="background: linear-gradient(135deg, var(--yellow), #ca8a04)">🧾 GST Calculate</button>
+        <div class="result" id="gstCalcResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: SIP -->
+    <div class="tool-card" style="animation-delay: 120ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(34,197,94,0.15)">📈</div>
+          <div>
+            <div class="tool-title">SIP Calculator</div>
+            <div class="tool-subtitle">MUTUAL FUND RETURNS</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'sip')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>MONTHLY SIP (₹)</label>
+          <input class="inp" id="sipAmt" type="number" placeholder="5000">
+        </div>
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>EXPECTED RETURN (%)</label>
+            <input class="inp" id="sipRate" type="number" placeholder="12" step="0.5">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>YEARS</label>
+            <input class="inp" id="sipYears" type="number" placeholder="10">
+          </div>
+        </div>
+        <button class="btn btn-green" onclick="calcSIP()">📈 Returns Dekho</button>
+        <div class="result" id="sipResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: SALARY -->
+    <div class="tool-card" style="animation-delay: 180ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(59,130,246,0.15)">💼</div>
+          <div>
+            <div class="tool-title">Salary Breakdown</div>
+            <div class="tool-subtitle">CTC → IN-HAND ESTIMATE</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'salary')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>ANNUAL CTC (₹)</label>
+          <input class="inp" id="ctcAmt" type="number" placeholder="600000">
+        </div>
+        <div class="field">
+          <label>CITY TYPE</label>
+          <select class="inp" id="cityType">
+            <option value="metro">Metro (Mumbai, Delhi, Bangalore)</option>
+            <option value="nonmetro" selected>Non-Metro</option>
+          </select>
+        </div>
+        <button class="btn btn-blue" onclick="calcSalary()">💼 Breakdown Dekho</button>
+        <div class="result" id="salaryResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: COMPOUND INTEREST -->
+    <div class="tool-card" style="animation-delay: 240ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(236,72,153,0.15)">💎</div>
+          <div>
+            <div class="tool-title">Compound Interest</div>
+            <div class="tool-subtitle">SAVINGS · FD · BONDS</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'compound')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>PRINCIPAL (₹)</label>
+          <input class="inp" id="ciPrincipal" type="number" placeholder="100000">
+        </div>
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>RATE (% p.a.)</label>
+            <input class="inp" id="ciRate" type="number" placeholder="7.5" step="0.1">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>TIME (YEARS)</label>
+            <input class="inp" id="ciTime" type="number" placeholder="5">
+          </div>
+        </div>
+        <button class="btn btn-green" onclick="calcCompound()">💎 Calculate</button>
+        <div class="result" id="compoundResult"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- HEALTH SECTION -->
+<div class="section" id="sec-health">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🏥 Health Tools</div>
+      <div class="section-desc">BMI Calculator, Calorie Counter, Water Intake, Ideal Weight</div>
+    </div>
+  </div>
+  <div class="tool-grid">
+
+    <!-- TOOL: BMI -->
+    <div class="tool-card" style="animation-delay: 0ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(34,197,94,0.15)">⚖️</div>
+          <div>
+            <div class="tool-title">BMI Calculator</div>
+            <div class="tool-subtitle">BODY MASS INDEX</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'bmi')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>HEIGHT (cm)</label>
+            <input class="inp" id="bmiHeight" type="number" placeholder="170">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>WEIGHT (kg)</label>
+            <input class="inp" id="bmiWeight" type="number" placeholder="70">
+          </div>
+        </div>
+        <div class="field">
+          <label>GENDER</label>
+          <select class="inp" id="bmiGender">
+            <option value="male">Male / Purush</option>
+            <option value="female">Female / Mahila</option>
+          </select>
+        </div>
+        <button class="btn btn-green" onclick="calcBMI()">⚖️ BMI Check Karo</button>
+        <div class="result" id="bmiResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: CALORIE -->
+    <div class="tool-card" style="animation-delay: 60ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(249,115,22,0.15)">🍽️</div>
+          <div>
+            <div class="tool-title">Daily Calorie Need</div>
+            <div class="tool-subtitle">BMR + TDEE CALCULATOR</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'calorie')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>AGE</label>
+            <input class="inp" id="calAge" type="number" placeholder="25">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>GENDER</label>
+            <select class="inp" id="calGender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+        </div>
+        <div class="inp-row">
+          <div class="field" style="margin: 0">
+            <label>HEIGHT (cm)</label>
+            <input class="inp" id="calHeight" type="number" placeholder="170">
+          </div>
+          <div class="field" style="margin: 0">
+            <label>WEIGHT (kg)</label>
+            <input class="inp" id="calWeight" type="number" placeholder="70">
+          </div>
+        </div>
+        <div class="field">
+          <label>ACTIVITY LEVEL</label>
+          <select class="inp" id="calActivity">
+            <option value="1.2">😴 Sedentary (office work)</option>
+            <option value="1.375">🚶 Light (walk 1-3 days/week)</option>
+            <option value="1.55" selected>🏃 Moderate (3-5 days)</option>
+            <option value="1.725">💪 Active (6-7 days)</option>
+            <option value="1.9">🏋️ Very Active (farmer/labor)</option>
+          </select>
+        </div>
+        <button class="btn btn-orange" onclick="calcCalorie()">🍽️ Calories Nikalo</button>
+        <div class="result" id="calorieResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: WATER INTAKE -->
+    <div class="tool-card" style="animation-delay: 120ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(59,130,246,0.15)">💧</div>
+          <div>
+            <div class="tool-title">Water Intake Guide</div>
+            <div class="tool-subtitle">DAILY WATER NEED</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'water')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>WEIGHT (kg)</label>
+          <input class="inp" id="waterWeight" type="number" placeholder="70">
+        </div>
+        <div class="field">
+          <label>CLIMATE / SEASON</label>
+          <select class="inp" id="waterClimate">
+            <option value="normal">🌤️ Normal</option>
+            <option value="hot">🌞 Hot / Summer (India)</option>
+            <option value="humid">💦 Humid / Coastal</option>
+            <option value="winter">❄️ Winter / Cold</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ACTIVITY</label>
+          <select class="inp" id="waterActivity">
+            <option value="low">Low (sitting job)</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High (outdoor/labor)</option>
+          </select>
+        </div>
+        <button class="btn btn-blue" onclick="calcWater()">💧 Water Need Dekho</button>
+        <div class="result" id="waterResult"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CREATIVE SECTION -->
+<div class="section" id="sec-creative">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🎨 Creative Tools</div>
+      <div class="section-desc">Invoice Generator, Fancy Name Maker, Password Generator, Color Tools</div>
+    </div>
+  </div>
+  <div class="tool-grid">
+
+    <!-- TOOL: INVOICE -->
+    <div class="tool-card" style="grid-column: 1/-1; animation-delay: 0ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(249,115,22,0.15)">🧾</div>
+          <div>
+            <div class="tool-title">Invoice Generator</div>
+            <div class="tool-subtitle">FREE PDF INVOICE MAKER</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'invoice')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <div class="field">
+              <label>BUSINESS NAME</label>
+              <input class="inp" id="invBiz" placeholder="e.g. Ravi Traders">
+            </div>
+            <div class="field">
+              <label>ADDRESS</label>
+              <input class="inp" id="invAddr" placeholder="Balangir, Odisha">
+            </div>
+            <div class="field">
+              <label>PHONE</label>
+              <input class="inp" id="invPhone" placeholder="9876543210">
+            </div>
+            <div class="field">
+              <label>GSTIN (optional)</label>
+              <input class="inp" id="invGST" placeholder="21AABCU9603R1ZX">
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label>CLIENT NAME</label>
+              <input class="inp" id="invClient" placeholder="Customer name">
+            </div>
+            <div class="field">
+              <label>INVOICE NUMBER</label>
+              <input class="inp" id="invNum" placeholder="INV-001">
+            </div>
+            <div class="field">
+              <label>DATE</label>
+              <input class="inp" id="invDate" type="date">
+            </div>
+            <div class="field">
+              <label>GST ON ITEMS (%)</label>
+              <select class="inp" id="invGSTRate">
+                <option value="0">0% (No GST)</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18" selected>18%</option>
+                <option value="28">28%</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>ITEMS (Name, Qty, Price — ek line mein ek item)</label>
+          <textarea class="inp" id="invItems" rows="4" placeholder="Web Design, 1, 5000&#10;Logo Design, 2, 1500&#10;Hosting Setup, 1, 2000"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-orange btn-sm" onclick="generateInvoice()" style="width: auto; flex: 1">🧾 Invoice Banao</button>
+          <button class="btn btn-green btn-sm" onclick="printInvoice()" style="width: auto; flex: 1">🖨️ Print / Save PDF</button>
+        </div>
+        <div id="invoicePreview"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: FANCY NAME -->
+    <div class="tool-card" style="animation-delay: 60ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(168,85,247,0.15)">✨</div>
+          <div>
+            <div class="tool-title">Stylish Name Maker</div>
+            <div class="tool-subtitle">FANCY FONT GENERATOR</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'fancy-name')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>APNA NAAM LIKHO</label>
+          <input class="inp" id="fancyNameInput" placeholder="e.g. Ashutosh" oninput="generateFancyName()">
+        </div>
+        <div class="name-card" id="fancyNameCard">
+          <div class="fancy-name" id="fancyDisplay"></div>
+          <div class="name-styles" id="nameStyles"></div>
+          <button class="btn btn-purple" onclick="copyFancyName()" style="margin-top: 12px; width: auto; padding: 8px 20px">📋 Copy Karo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL: PASSWORD GENERATOR -->
+    <div class="tool-card" style="animation-delay: 120ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(239,68,68,0.15)">🔐</div>
+          <div>
+            <div class="tool-title">Password Generator</div>
+            <div class="tool-subtitle">STRONG & SECURE</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'password')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>PASSWORD LENGTH: <span id="pwLenLabel">16</span></label>
+          <input type="range" class="inp" id="pwLen" min="8" max="32" value="16" oninput="document.getElementById('pwLenLabel').textContent=this.value" style="padding: 6px 0; background: transparent; border: none; cursor: pointer;">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+            <input type="checkbox" id="pwUpper" checked> A-Z Uppercase
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+            <input type="checkbox" id="pwLower" checked> a-z Lowercase
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+            <input type="checkbox" id="pwNum" checked> 0-9 Numbers
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+            <input type="checkbox" id="pwSym" checked> !@# Symbols
+          </label>
+        </div>
+        <button class="btn btn-orange" onclick="genPassword()" style="background: linear-gradient(135deg, #ef4444, #dc2626)">🔐 Password Banao</button>
+        <div class="result" id="pwResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: COLOR PICKER -->
+    <div class="tool-card" style="animation-delay: 180ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(168,85,247,0.15)">🎨</div>
+          <div>
+            <div class="tool-title">Color Converter</div>
+            <div class="tool-subtitle">HEX · RGB · HSL</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'color')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>HEX COLOR</label>
+          <div style="display: flex; gap: 8px;">
+            <input class="inp" id="colorHex" type="text" placeholder="#f97316" oninput="convertColor('hex')">
+            <input type="color" id="colorPicker" style="width: 50px; height: 40px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer;" onchange="document.getElementById('colorHex').value = '#' + this.value.slice(1); convertColor('picker');">
+          </div>
+        </div>
+        <button class="btn btn-blue" onclick="convertColor('hex')">🎨 Convert</button>
+        <div class="result" id="colorResult"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADVANCED SECTION -->
+<div class="section" id="sec-advanced">
+  <div class="section-header">
+    <div>
+      <div class="section-title">⚙️ Advanced Tools</div>
+      <div class="section-desc">JSON Formatter, Text Statistics, URL Encoder, Markdown Preview</div>
+    </div>
+  </div>
+  <div class="tool-grid">
+
+    <!-- TOOL: JSON FORMATTER -->
+    <div class="tool-card" style="grid-column: 1/-1; animation-delay: 0ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(59,130,246,0.15)">{ }</div>
+          <div>
+            <div class="tool-title">JSON Formatter & Validator</div>
+            <div class="tool-subtitle">FORMAT · VALIDATE · MINIFY</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'json')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>PASTE JSON</label>
+          <textarea class="inp" id="jsonInput" rows="6" placeholder='{"name":"John","age":30,"city":"NYC"}'></textarea>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-blue btn-sm" onclick="formatJSON()" style="flex: 1">🔧 Format</button>
+          <button class="btn btn-green btn-sm" onclick="minifyJSON()" style="flex: 1">📦 Minify</button>
+          <button class="btn btn-purple btn-sm" onclick="validateJSON()" style="flex: 1">✅ Validate</button>
+        </div>
+        <div class="result" id="jsonResult"></div>
+      </div>
+    </div>
+
+    <!-- TOOL: TEXT STATS -->
+    <div class="tool-card" style="grid-column: 1/-1; animation-delay: 60ms">
+      <div class="tool-card-header">
+        <div class="tool-header-left">
+          <div class="tool-icon" style="background: rgba(34,197,94,0.15)">📊</div>
+          <div>
+            <div class="tool-title">Text Statistics</div>
+            <div class="tool-subtitle">WORD COUNT · CHARACTER COUNT · ANALYSIS</div>
+          </div>
+        </div>
+        <button class="tool-fav-btn" onclick="toggleFavorite(this, 'text-stats')">♡</button>
+      </div>
+      <div class="tool-body">
+        <div class="field">
+          <label>PASTE TEXT</label>
+          <textarea class="inp" id="textInput" rows="6" placeholder="Paste your text here..." oninput="analyzeText()"></textarea>
+        </div>
+        <div class="result" id="textResult"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer>
+  <p>🇮🇳 BharatTools Pro — Advanced Toolkit · No Login · No API · GitHub Pages Forever · Made with ❤️ for India</p>
+  <p style="margin-top: 8px; font-size: 10px;">v2.0 | Enhanced with Dark Mode, Favorites, Search & Advanced Tools</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
